@@ -1,0 +1,2 @@
+2026-12-08 10:19:42,626 INFO     xla_bridge.py:752 backends            jax._src.xla_bridge: Unable to initialize backend 'tpu': INTERNAL: Failed to open libtpu.so: libtpu.so: cannot open shared object file: No such file or directory
+2026-12-08 10:22:11,949 INFO     xla_bridge.py:752 backends            jax._src.xla_bridge: Unable to initialize backend 'tpu': INTERNAL: Failed to open libtpu.so: libtpu.so: cannot open shared object file: No such file or directory

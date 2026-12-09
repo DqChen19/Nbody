@@ -1,0 +1,13 @@
+# Minimal runtime deps for Trappist_1_sampling.py / src (CPU only; versions match myenv_conda).
+# jax[cpu] pulls jaxlib without any CUDA wheels.
+jax[cpu]==0.6.2
+jaxlib==0.6.2
+jaxns==3.0.0
+jaxctx==1.2.0
+tfp-nightly==0.26.0.dev20261113
+dm-tree==0.1.10
+numpy==2.3.1
+scipy==1.15.3
+matplotlib==3.10.0
+psutil>=6.0
+tqdm==4.67.3

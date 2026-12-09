@@ -1,0 +1,38 @@
+Bootstrap: docker
+From: python:3.13-slim-bookworm
+
+# Environment only: the code (src/, Examples/, Trappist_1_sampling.py) is bind-mounted
+# at run time, so editing the code never requires rebuilding the image.
+#
+# Build (on a Hyak compute node, not the login node):
+#   export APPTAINER_CACHEDIR=/gscratch/scrubbed/$USER/apptainer_cache   # keep the 10 GB home quota free
+#   apptainer build nbody.sif nbody.def
+#
+# with file:///croot/... paths and CUDA wheels that cannot be installed in a container.
+
+%files
+    requirements-container.txt 
+
+%post
+    export PIP_NO_CACHE_DIR=1
+    python -m pip install --upgrade pip
+    python -m pip install -r /opt/requirements.txt
+
+%environment
+    export JAX_PLATFORMS=cpu
+    export PYTHONUNBUFFERED=1
+    export MPLBACKEND=Agg
+    export OMP_NUM_THREADS=1
+    export MKL_NUM_THREADS=1
+    export OPENBLAS_NUM_THREADS=1
+
+%test
+    python -c "import jax; print('jax imported', jax.__version__, jax.devices())"
+    python -c "import jaxns; print('JAXNS IMPORT OK')"
+    python -c "import tensorflow_probability.substrates.jax; print('TFP IMPORT OK')"
+
+%labels
+    Description CPU-only JAX / jaxns environment for the Nbody (NbodyGradient JAX port) package
+
+%runscript
+    exec python "$@"
