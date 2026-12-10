@@ -1,2 +1,39 @@
 2026-12-08 10:19:42,626 INFO     xla_bridge.py:752 backends            jax._src.xla_bridge: Unable to initialize backend 'tpu': INTERNAL: Failed to open libtpu.so: libtpu.so: cannot open shared object file: No such file or directory
 2026-12-08 10:22:11,949 INFO     xla_bridge.py:752 backends            jax._src.xla_bridge: Unable to initialize backend 'tpu': INTERNAL: Failed to open libtpu.so: libtpu.so: cannot open shared object file: No such file or directory
+2026-12-09 15:21:38,437 INFO     utils.py  :151 _init_num_threads   numexpr.utils: Note: NumExpr detected 24 cores but "NUMEXPR_MAX_THREADS" not set, so enforcing safe limit of 16.
+2026-12-09 15:21:38,437 INFO     utils.py  :164 _init_num_threads   numexpr.utils: NumExpr defaulting to 16 threads.
+2026-12-09 15:22:01,252 INFO     model.py  :203 sanity_check        jaxns: Sanity check...
+2026-12-09 15:22:02,263 INFO     model.py  :248 sanity_check        jaxns: Sanity check passed
+2026-12-09 15:27:05,438 INFO     utils.py  :151 _init_num_threads   numexpr.utils: Note: NumExpr detected 24 cores but "NUMEXPR_MAX_THREADS" not set, so enforcing safe limit of 16.
+2026-12-09 15:27:05,438 INFO     utils.py  :164 _init_num_threads   numexpr.utils: NumExpr defaulting to 16 threads.
+2026-12-09 15:28:05,066 INFO     model.py  :203 sanity_check        jaxns: Sanity check...
+2026-12-09 15:28:06,043 INFO     model.py  :248 sanity_check        jaxns: Sanity check passed
+2026-12-09 15:38:19,417 INFO     utils.py  :151 _init_num_threads   numexpr.utils: Note: NumExpr detected 24 cores but "NUMEXPR_MAX_THREADS" not set, so enforcing safe limit of 16.
+2026-12-09 15:38:19,417 INFO     utils.py  :164 _init_num_threads   numexpr.utils: NumExpr defaulting to 16 threads.
+2026-12-09 15:38:42,207 INFO     model.py  :203 sanity_check        jaxns: Sanity check...
+2026-12-09 15:38:43,198 INFO     model.py  :248 sanity_check        jaxns: Sanity check passed
+2026-12-09 16:17:37,921 INFO     utils.py  :151 _init_num_threads   numexpr.utils: Note: NumExpr detected 24 cores but "NUMEXPR_MAX_THREADS" not set, so enforcing safe limit of 16.
+2026-12-09 16:17:37,921 INFO     utils.py  :164 _init_num_threads   numexpr.utils: NumExpr defaulting to 16 threads.
+2026-12-09 16:19:38,792 INFO     utils.py  :151 _init_num_threads   numexpr.utils: Note: NumExpr detected 24 cores but "NUMEXPR_MAX_THREADS" not set, so enforcing safe limit of 16.
+2026-12-09 16:19:38,793 INFO     utils.py  :164 _init_num_threads   numexpr.utils: NumExpr defaulting to 16 threads.
+2026-12-09 16:22:56,241 INFO     utils.py  :151 _init_num_threads   numexpr.utils: Note: NumExpr detected 24 cores but "NUMEXPR_MAX_THREADS" not set, so enforcing safe limit of 16.
+2026-12-09 16:22:56,241 INFO     utils.py  :164 _init_num_threads   numexpr.utils: NumExpr defaulting to 16 threads.
+2026-12-09 16:23:38,613 INFO     utils.py  :151 _init_num_threads   numexpr.utils: Note: NumExpr detected 24 cores but "NUMEXPR_MAX_THREADS" not set, so enforcing safe limit of 16.
+2026-12-09 16:23:38,613 INFO     utils.py  :164 _init_num_threads   numexpr.utils: NumExpr defaulting to 16 threads.
+2026-12-09 16:23:49,234 INFO     model.py  :203 sanity_check        jaxns: Sanity check...
+2026-12-09 16:23:49,701 INFO     model.py  :248 sanity_check        jaxns: Sanity check passed
+2026-12-09 16:46:24,588 INFO     core.py   :626 _run_depth_epochs   jaxns: Local goal 1: samples=16492 (+16042), capacity=20100, max(logL)=255.326, iteration=1354.28s, elapsed=1354.28s
+2026-12-09 16:46:25,371 INFO     checkpoint.py:359 save                jaxns: Saved checkpoint generation 1 to /home/danqiu/Desktop/PyNbody/Nbody/ns_kep51_default/checkpoint.
+2026-12-09 17:31:04,860 INFO     xla_bridge.py:752 backends            jax._src.xla_bridge: Unable to initialize backend 'tpu': INTERNAL: Failed to open libtpu.so: libtpu.so: cannot open shared object file: No such file or directory
+2026-12-09 17:44:46,257 INFO     utils.py  :151 _init_num_threads   numexpr.utils: Note: NumExpr detected 24 cores but "NUMEXPR_MAX_THREADS" not set, so enforcing safe limit of 16.
+2026-12-09 17:44:46,257 INFO     utils.py  :164 _init_num_threads   numexpr.utils: NumExpr defaulting to 16 threads.
+2026-12-09 17:45:46,392 INFO     model.py  :203 sanity_check        jaxns: Sanity check...
+2026-12-09 17:45:47,374 INFO     model.py  :248 sanity_check        jaxns: Sanity check passed
+2026-12-10 08:58:14,087 INFO     core.py   :626 _run_depth_epochs   jaxns: Local goal 1: samples=24457 (+24107), capacity=45500, max(logL)=2541.02, iteration=54741.46s, elapsed=54741.46s
+2026-12-10 08:58:14,110 INFO     checkpoint.py:359 save                jaxns: Saved checkpoint generation 1 to /home/danqiu/Desktop/PyNbody/Nbody/ns_trappist1/checkpoint.
+2026-12-10 09:53:41,173 INFO     xla_bridge.py:752 backends            jax._src.xla_bridge: Unable to initialize backend 'tpu': INTERNAL: Failed to open libtpu.so: libtpu.so: cannot open shared object file: No such file or directory
+2026-12-10 10:26:10,952 INFO     xla_bridge.py:752 backends            jax._src.xla_bridge: Unable to initialize backend 'tpu': INTERNAL: Failed to open libtpu.so: libtpu.so: cannot open shared object file: No such file or directory
+2026-12-10 10:27:01,553 INFO     xla_bridge.py:752 backends            jax._src.xla_bridge: Unable to initialize backend 'tpu': INTERNAL: Failed to open libtpu.so: libtpu.so: cannot open shared object file: No such file or directory
+2026-12-10 10:27:57,153 INFO     xla_bridge.py:752 backends            jax._src.xla_bridge: Unable to initialize backend 'tpu': INTERNAL: Failed to open libtpu.so: libtpu.so: cannot open shared object file: No such file or directory
+2026-12-10 10:29:37,940 INFO     xla_bridge.py:752 backends            jax._src.xla_bridge: Unable to initialize backend 'tpu': INTERNAL: Failed to open libtpu.so: libtpu.so: cannot open shared object file: No such file or directory
+2026-12-10 10:31:01,432 INFO     xla_bridge.py:752 backends            jax._src.xla_bridge: Unable to initialize backend 'tpu': INTERNAL: Failed to open libtpu.so: libtpu.so: cannot open shared object file: No such file or directory

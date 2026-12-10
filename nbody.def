@@ -8,10 +8,11 @@ From: python:3.13-slim-bookworm
 #   export APPTAINER_CACHEDIR=/gscratch/scrubbed/$USER/apptainer_cache   # keep the 10 GB home quota free
 #   apptainer build nbody.sif nbody.def
 #
-# with file:///croot/... paths and CUDA wheels that cannot be installed in a container.
+# Do not build from requirements.txt (conda export): it has file:///croot/... paths and
+# CUDA wheels that cannot be installed in a container. Rebuild after editing requirements-container.txt.
 
 %files
-    requirements-container.txt 
+    requirements-container.txt /opt/requirements.txt
 
 %post
     export PIP_NO_CACHE_DIR=1
@@ -30,6 +31,7 @@ From: python:3.13-slim-bookworm
     python -c "import jax; print('jax imported', jax.__version__, jax.devices())"
     python -c "import jaxns; print('JAXNS IMPORT OK')"
     python -c "import tensorflow_probability.substrates.jax; print('TFP IMPORT OK')"
+    python -c "import corner, xarray, h5netcdf; print('PLOTTING IMPORT OK')"
 
 %labels
     Description CPU-only JAX / jaxns environment for the Nbody (NbodyGradient JAX port) package

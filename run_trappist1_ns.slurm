@@ -24,6 +24,13 @@ EXTRA_ARGS=${EXTRA_ARGS:-}            # e.g. EXTRA_ARGS="--infl 4 --num-slices 7
 cd "$SLURM_SUBMIT_DIR"                # directory containing Trappist_1_sampling.py, src/, Examples/
 mkdir -p logs
 
+# A fresh submission must not reuse a folder from another run: lm_fit.npz and checkpoint/ there
+# would be silently resumed (with that run's t0 / settings). Continuations (RESUBMIT_COUNT>0) resume on purpose.
+if [ "$RESUBMIT_COUNT" -eq 0 ] && { [ -f "$OUTDIR/results.pkl" ] || [ -d "$OUTDIR/checkpoint" ]; }; then
+    echo "$OUTDIR already holds a run (results.pkl or checkpoint/). Use a new OUTDIR, or set RESUBMIT_COUNT=1 to resume it."
+    exit 1
+fi
+
 # ---- software environment: Apptainer image built from nbody.def ----------------
 # The repo is bind-mounted, so code edits need no rebuild. Host env vars (below) pass into
 # the container. To use a conda env instead: RUN="" sbatch run_trappist1_ns.slurm

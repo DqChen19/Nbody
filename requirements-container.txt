@@ -11,3 +11,7 @@ scipy==1.15.3
 matplotlib==3.10.0
 psutil>=6.0
 tqdm==4.67.3
+# plotting (Plot_posterior.py: corner plots, Agol+21 ArviZ .nc file)
+corner==2.2.3
+xarray==2026.4.0
+h5netcdf>=1.3

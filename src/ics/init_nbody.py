@@ -86,7 +86,9 @@ def d_dm(ic, rkepler, rdotkepler, jac_kepler):
 
     jac_init = jnp.zeros((7 * N, 7 * N), dtype = dtype)
     dAdm = jnp.zeros((N, N, N), dtype = dtype)
-    Ainv = jnp.linalg.inv(ic.amat)
+    # jnp.linalg.solve, not jnp.linalg.inv: with jaxlib 0.6 and the legacy XLA:CPU runtime
+    # (src/__init__.py) a jitted inv of the 8x8 TRAPPIST-1 A matrix returns a wrong result.
+    Ainv = jnp.linalg.solve(ic.amat, jnp.eye(N, dtype=dtype))
 
     for k in range(N):
         for i in range(N):
@@ -155,10 +157,9 @@ def _init_nbody_elements_jit(t0, elements, m, amat, *, epsilon_key, der, nbody):
     ic = SimpleNamespace(t0=t0, elements=elements, m=m, amat=amat, epsilon=np.asarray(epsilon_key),
                          der=der, nbody=nbody,)
     rkepler, rdotkepler, jac_init = kepcalc(ic)
-    Ainv = jnp.linalg.inv(ic.amat)
-
-    x = (Ainv @ rkepler).T
-    v = (Ainv @ rdotkepler).T
+    # solve, not inv: jitted jnp.linalg.inv is miscompiled by the legacy XLA:CPU runtime (see d_dm).
+    x = jnp.linalg.solve(ic.amat, rkepler).T
+    v = jnp.linalg.solve(ic.amat, rdotkepler).T
 
     return x, v, jac_init
 
