@@ -1,0 +1,7 @@
+[32m2026-12-11 09:53:09,220 INFO     model.py   jaxns: Sanity check...[0m
+[32m2026-12-11 09:53:11,001 INFO     model.py   jaxns: Sanity check passed[0m
+[32m2026-12-13 00:30:07,629 INFO     core.py    jaxns: Local goal 1: samples=32555 (+32055), capacity=45800, max(logL)=2538.23, iteration=139009.43s, elapsed=139009.43s[0m
+[32m2026-12-13 00:30:07,993 INFO     checkpoint.py jaxns: Saved checkpoint generation 1 to /gscratch/scrubbed/chendq/Nbody/ns_t1_n500_s75/checkpoint.[0m
+[32m2026-12-13 00:30:16,153 INFO     font_manager.py matplotlib.font_manager: generated new fontManager[0m
+/usr/local/lib/python3.13/site-packages/matplotlib/ticker.py:2176: RuntimeWarning: overflow encountered in multiply
+  steps = self._extended_steps * scale

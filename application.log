@@ -37,3 +37,10 @@
 2026-12-10 10:27:57,153 INFO     xla_bridge.py:752 backends            jax._src.xla_bridge: Unable to initialize backend 'tpu': INTERNAL: Failed to open libtpu.so: libtpu.so: cannot open shared object file: No such file or directory
 2026-12-10 10:29:37,940 INFO     xla_bridge.py:752 backends            jax._src.xla_bridge: Unable to initialize backend 'tpu': INTERNAL: Failed to open libtpu.so: libtpu.so: cannot open shared object file: No such file or directory
 2026-12-10 10:31:01,432 INFO     xla_bridge.py:752 backends            jax._src.xla_bridge: Unable to initialize backend 'tpu': INTERNAL: Failed to open libtpu.so: libtpu.so: cannot open shared object file: No such file or directory
+2026-12-11 09:39:21,681 INFO     model.py  :203 sanity_check        jaxns: Sanity check...
+2026-12-11 09:39:23,533 INFO     model.py  :248 sanity_check        jaxns: Sanity check passed
+2026-12-11 09:53:09,220 INFO     model.py  :203 sanity_check        jaxns: Sanity check...
+2026-12-11 09:53:11,001 INFO     model.py  :248 sanity_check        jaxns: Sanity check passed
+2026-12-13 00:30:07,629 INFO     core.py   :626 _run_depth_epochs   jaxns: Local goal 1: samples=32555 (+32055), capacity=45800, max(logL)=2538.23, iteration=139009.43s, elapsed=139009.43s
+2026-12-13 00:30:07,993 INFO     checkpoint.py:359 save                jaxns: Saved checkpoint generation 1 to /gscratch/scrubbed/chendq/Nbody/ns_t1_n500_s75/checkpoint.
+2026-12-13 00:30:16,153 INFO     font_manager.py:1639_load_fontmanager   matplotlib.font_manager: generated new fontManager
