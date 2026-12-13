@@ -7,8 +7,12 @@ import matplotlib.pyplot as plt
 import matplotlib.lines as mlines
 import xarray as xr
 
-# usage: python Plot_posterior.py [outdir]      (default ns_trappist1)
-OUT = Path(sys.argv[1] if len(sys.argv) > 1 else "ns_trappist1")
+# usage: python Plot_posterior.py [outdir]      (default ns_trappist1/ns_t1_n500_s75)
+# Paths are resolved relative to this file, so it runs from any working directory (e.g. VS Code "Run").
+HERE = Path(__file__).resolve().parent
+OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE / "ns_trappist1/ns_t1_n500_s75"
+if not OUT.is_absolute() and not OUT.exists():
+    OUT = HERE / OUT
 POSTERIOR_FILE = OUT / "posterior.npz"
 
 d = np.load(POSTERIOR_FILE)
@@ -33,7 +37,7 @@ sets = [(ns, "Nested sampling (jaxns + Py_NbodyGradient)")]
 
 # Agol et al. (2021) NUTS posterior, already in the TTVFast/Agol omega convention -> no + pi.
 if SYSTEM == "trappist-1":
-    a21 = xr.open_datatree("Examples/T1_agol2021_thin30.nc").posterior
+    a21 = xr.open_datatree(HERE / "Examples/T1_agol2021_thin30.nc").posterior
     g = lambda k: a21[k].values.reshape(-1, NPL)              # (chain, draw, planet) -> (n, planet)
     sets.append((to_table(g("pmass"), g("period"), g("tic"), g("ecosw"), g("esinw"), add_pi=False),
                  "Agol et al. 2021 (NUTS, NbodyGradient.jl)"))

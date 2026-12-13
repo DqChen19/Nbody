@@ -1,0 +1,4 @@
+{
+    "python.defaultInterpreterPath": "/home/danqiu/anaconda3/envs/myenv_conda/bin/python",
+    "python.terminal.executeInFileDir": true
+}
